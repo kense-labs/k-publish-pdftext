@@ -1,0 +1,8 @@
+{
+  "scope": "PDF 内容流文字位置提取器，校验 BT...ET 文本块、Tf 字体资源绑定并统计 (text) Tj 字符总数，缺字体保留诊断。",
+  "domain": "完整文本流、缺失字体 Tf 诊断与未闭合文本块共 16 组 PDF 文本提取验证。",
+  "mutant": [
+    "    if core::find_t(stream, 0, \"Tf\") < 0 {",
+    "    if false {"
+  ]
+}
