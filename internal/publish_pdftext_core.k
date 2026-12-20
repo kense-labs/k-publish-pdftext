@@ -1,4 +1,4 @@
-namespace core;
+namespace publish_pdftext_core;
 
 import std;
 
