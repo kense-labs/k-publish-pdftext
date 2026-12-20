@@ -1,6 +1,6 @@
 # k-publish-pdftext
 
-K1942 · 文字位置提取 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K1942 · 文字位置提取 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 PDF 内容流文字位置提取器，校验 BT...ET 文本块、Tf 字体资源绑定并统计 (text) Tj 字符总数，缺字体保留诊断。
 
@@ -11,7 +11,7 @@ PDF 内容流文字位置提取器，校验 BT...ET 文本块、Tf 字体资源�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import publish_pdftext;`：
 
 ```sh
-k add kense-labs/k-publish-pdftext --version "^0.1.0"
+k add kense-labs/k-publish-pdftext --version "^0.1.1"
 k lock
 k audit
 ```

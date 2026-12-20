@@ -1,10 +1,10 @@
 # 有限域契约验证
 
-- 实现提交 `3780d69e123a8b3e6abc5c5bc9d104180fbaaaa1`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
+- 实现提交 `d5421b2e75fd5ba9e95b88dad24d28f106a5755f`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
 - [端到端程序](../tests/e2e.k) 通过。验证范围为PDF 内容流文字位置提取器，校验 BT...ET 文本块、Tf 字体资源绑定并统计 (text) Tj 字符总数，缺字体保留诊断。
 - [独立判据及枚举](model.k) 生成 16 个观察值，期望为真的有 7 个，为假的有 9 个。
 - 输入边界为完整文本流、缺失字体 Tf 诊断与未闭合文本块共 16 组 PDF 文本提取验证。
-- 契约文件 SHA-256 为 `9cb4256b4836e00ce7821797716e081364655cf797d73189fdcaa63c31ce2e87`。
+- 契约文件 SHA-256 为 `d4a76fe817229d7e0dca387d00ea9fc119604602fba225c73a946c7a85a09a4f`。
 
 ## 结果
 
@@ -21,7 +21,7 @@ TLC 穷举前 N−1 和全部 N 个观察值。每个编号由 K 测试程序的
 
 ## 反例
 
-在临时副本把 `    if core::find_t(stream, 0, "Tf") < 0 {` 改为 `    if false {` 后，第 3 号观察值出现反例。预期 0，实际 1，后置条件 0。模型中反转 Observed 判断也触发 ContractHolds 违规。原始源码未被更改。
+在临时副本把 `    if publish_pdftext_core::find_t(stream, 0, "Tf") < 0 {` 改为 `    if false {` 后，第 3 号观察值出现反例。预期 0，实际 1，后置条件 0。模型中反转 Observed 判断也触发 ContractHolds 违规。原始源码未被更改。
 
 ## 复核
 
