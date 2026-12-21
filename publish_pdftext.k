@@ -9,7 +9,7 @@ struct ExtractedText {
     char_count: i64  = 0,
 }
 
-fn pdftext_diagnostic(rc: i64) -> const u8[:] {
+inline fn pdftext_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "missing_bt_et_text_block"; }
     if rc == 2 { return "missing_font_tf_operator"; }
@@ -17,7 +17,7 @@ fn pdftext_diagnostic(rc: i64) -> const u8[:] {
     return "no_text_runs_extracted";
 }
 
-fn extract_text(stream: const u8[:]) -> ExtractedText {
+inline fn extract_text(stream: const u8[:]) -> ExtractedText {
     if publish_pdftext_core::find_t(stream, 0, "BT") < 0 || publish_pdftext_core::find_t(stream, 0, "ET") < 0 {
         return ExtractedText { ok: false, rc: 1, .. };
     }
